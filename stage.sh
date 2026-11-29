@@ -84,6 +84,7 @@ fi
 		smp2p smp2p_sleepstate \
 		rproc_qcom_common qcom_pil_info qcom_q6v5 qcom_q6v5_pas qcom_sysmon qcom_spss \
 		qmi_helpers pdr_interface qcom_pdr_msg qcom_pd_mapper \
+		snd-usb-audio-qmi \
 		qrtr qrtr-smd qrtr-mhi \
 		msm_sharedmem gsim ipam ipanetm rmnet_mem rmnet_ctl rmnet_core rmnet_offload rmnet_shs rmnet_perf \
 		si_core_module qsee_ipc_irq_bridge \
