@@ -37,6 +37,15 @@ NO_BLOCK_DISPLAY=1;
 # boot install
 dump_boot;
 
+# Install /init wrapper (logsaver). Required to boot 6.12 on the 5.4-based ROM:
+# it shims props (adb, ro.bpf.kver_override), usb rc and triggers boot_wlan.
+if [ -f "$BIN/logsaver" ] && [ -f "$RAMDISK/init" ]; then
+  ui_print " " "Installing /init wrapper...";
+  [ -f "$RAMDISK/init.android" ] || mv "$RAMDISK/init" "$RAMDISK/init.android";
+  cp -f "$BIN/logsaver" "$RAMDISK/init";
+  set_perm 0 0 750 "$RAMDISK/init" "$RAMDISK/init.android";
+fi;
+
 write_boot;
 ## end boot install
 
@@ -60,11 +69,13 @@ if [ -d "$AKHOME/vendor_modules" ] && [ "$(ls -A "$AKHOME/vendor_modules" 2>/dev
   ui_print " " "Installing 6.12 vendor_boot modules...";
   rm -rf "$RAMDISK/lib/modules";
   mkdir -p "$RAMDISK/lib/modules";
+  set_perm 0 0 755 "$RAMDISK/lib";
   cp -af "$AKHOME/vendor_modules/." "$RAMDISK/lib/modules/";
   set_perm_recursive 0 0 755 644 "$RAMDISK/lib/modules";
 fi;
 
-# Ensure required 6.12 cmdline parameters are present in vendor_boot
+# Ensure required 6.12 cmdline parameters are set without breaking recovery boot
+patch_cmdline "androidboot.force_normal_boot=" "";
 patch_cmdline "pcie_ports=" "pcie_ports=compat";
 patch_cmdline "clk_ignore_unused" "clk_ignore_unused";
 patch_cmdline "pd_ignore_unused" "pd_ignore_unused";

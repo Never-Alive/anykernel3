@@ -5,7 +5,7 @@ DATE ?= $(shell date "+%H%M")
 
 ZIP := $(KNAME)-$(CODENAME)-$(DATE)
 
-EXCLUDE := Makefile stage.sh modules.list.msm.lahaina *.git* .github/* *.jar* *placeholder* *.md* LICENSE FUNDING.yml releasekey*
+EXCLUDE := Makefile stage.sh logsaver.c modules.list.msm.lahaina *.git* .github/* *.jar* *placeholder* *.md* LICENSE FUNDING.yml releasekey*
 
 .PHONY: all stage zip clean
 

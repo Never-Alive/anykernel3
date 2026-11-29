@@ -5,7 +5,7 @@ set -euo pipefail
 export PATH="$HOME/essentials/neutron-clang/bin:$HOME/.local/bin:$PATH"
 
 AK_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-K_OUT="${K_OUT:-$HOME/rebase/ack-6.12/out}"
+K_OUT="${K_OUT:-$HOME/rebase/sm8350-6.12/out}"
 OUT_V="${OUT_V:-$HOME/rebase/out-vendor}"
 MOD_LIST="${MOD_LIST:-$AK_DIR/modules.list.msm.lahaina}"
 
@@ -21,6 +21,10 @@ MODS_IN="$K_OUT/modules_out"
 
 REL=$(cat "$K_OUT/include/config/kernel.release")
 echo "Staging ACK 6.12 release: $REL"
+
+# Build the /init wrapper (static arm64) into tools/
+aarch64-linux-gnu-gcc -static -O2 -Wall -Wextra -o "$AK_DIR/tools/logsaver" "$AK_DIR/logsaver.c"
+aarch64-linux-gnu-strip "$AK_DIR/tools/logsaver"
 
 cp -f "$IMAGE" "$AK_DIR/Image"
 cp -f "$DTB" "$AK_DIR/dtb"

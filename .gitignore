@@ -7,3 +7,4 @@ vendor_modules/
 *.pk8
 *.pem
 zipsigner*.jar
+tools/logsaver
