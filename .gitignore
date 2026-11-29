@@ -1,0 +1,9 @@
+# ignore build/staging artifacts and signing keys
+*dtb*
+dtbo.img
+Image
+vendor_modules/
+*.zip*
+*.pk8
+*.pem
+zipsigner*.jar
