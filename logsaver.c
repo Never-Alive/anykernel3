@@ -1,14 +1,12 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
  * Minimal /init wrapper for running ACK 6.12 on a 5.4-based ROM:
- * 1. Comments out ro.bpf.kver_override= in ROM prop files so Android's
- *    bpfloader uses the real 6.12 kernel version instead of 5.4.
- * 2. Triggers /sys/kernel/boot_wlan/boot_wlan once cnss-daemon is running
- *    so wlan0 initializes before WifiService restores Wi-Fi state.
+ * Comments out ro.bpf.kver_override= in ROM prop files so Android's
+ * bpfloader uses the real 6.12 kernel version instead of 5.4.
+ * WiFi is fixed in-kernel, so no boot_wlan trigger is needed.
  * Execs /init.android as PID 1 immediately.
  */
 #define _GNU_SOURCE
-#include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <sched.h>
@@ -207,73 +205,6 @@ static int place_shims(int wfd)
 	return 1;
 }
 
-static int proc_running(const char *name)
-{
-	DIR *dir;
-	struct dirent *ent;
-	char path[280], comm[64];
-	size_t nlen = strlen(name);
-
-	dir = opendir("/ls/proc");
-	if (!dir)
-		return 0;
-	while ((ent = readdir(dir)) != NULL) {
-		int fd;
-		ssize_t n;
-
-		if (ent->d_name[0] < '0' || ent->d_name[0] > '9')
-			continue;
-		snprintf(path, sizeof(path), "/ls/proc/%s/comm", ent->d_name);
-		fd = open(path, O_RDONLY | O_CLOEXEC);
-		if (fd < 0)
-			continue;
-		n = read(fd, comm, sizeof(comm) - 1);
-		close(fd);
-		if (n > 0) {
-			comm[n] = 0;
-			if (!strncmp(comm, name, nlen) &&
-			    (comm[nlen] == '\n' || comm[nlen] == '\0')) {
-				closedir(dir);
-				return 1;
-			}
-		}
-	}
-	closedir(dir);
-	return 0;
-}
-
-static void trigger_boot_wlan(int wfd)
-{
-	int i, bfd;
-
-	mkdir("/ls/sys", 0700);
-	if (mount("sysfs", "/ls/sys", "sysfs", 0, NULL))
-		return;
-
-	/* Wait for cnss-daemon to start (up to 12s), then settle 2s for cold-boot cal */
-	for (i = 0; i < 60; i++) {
-		if (proc_running("cnss-daemon")) {
-			sleep(2);
-			break;
-		}
-		usleep(200000);
-	}
-
-	/* Wait up to 5s for /sys/kernel/boot_wlan/boot_wlan to appear */
-	for (i = 0; i < 25; i++) {
-		bfd = open("/ls/sys/kernel/boot_wlan/boot_wlan", O_WRONLY | O_CLOEXEC);
-		if (bfd >= 0) {
-			if (write(bfd, "1", 1) == 1)
-				dprintf(wfd, "<6>init-shim: triggered boot_wlan\n");
-			else
-				dprintf(wfd, "<3>init-shim: boot_wlan write failed: %d\n", errno);
-			close(bfd);
-			return;
-		}
-		usleep(200000);
-	}
-}
-
 static void saver(void)
 {
 	int wfd, i;
@@ -293,7 +224,6 @@ static void saver(void)
 	for (i = 0; i < 60000; i++) {
 		if (place_shims(wfd)) {
 			sched_setscheduler(0, SCHED_OTHER, &(struct sched_param){ .sched_priority = 0 });
-			trigger_boot_wlan(wfd);
 			return;
 		}
 		usleep(1000);
