@@ -90,7 +90,7 @@ fi
 		si_core_module qsee_ipc_irq_bridge \
 		qseecom_dlkm smcinvoke_dlkm qce50_dlkm qcedev-mod_dlkm qcrypto-msm_dlkm qrng_dlkm smmu_proxy_dlkm \
 		qti_pmic_glink qti-battery-charger ucsi_qti_glink altmode-glink \
-		qcom-cpufreq-hw qcom_lpm \
+		qcom-cpufreq-hw qcom_lpm bwmon memlat \
 		governor_gpubw_mon governor_msm_adreno_tz \
 		panel_event_notifier msm_kgsl msm_drm \
 		xiaomi_touch focaltech_touch \
