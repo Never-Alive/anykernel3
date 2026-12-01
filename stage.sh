@@ -74,7 +74,7 @@ fi
 		gpucc-sm8350 camcc-sm8350 videocc-sm8350 \
 		pinctrl-spmi-gpio pinctrl-spmi-mpp \
 		qcom-vadc-common qcom-spmi-adc5 qcom-spmi-adc-tm5 qcom-spmi-temp-alarm \
-		bcl_pmic5 bcl_soc qti_cpufreq_cdev qti_devfreq_cdev qti_userspace_cdev \
+		bcl_pmic5 bcl_soc qti_cpufreq_cdev qti_devfreq_cdev qti_userspace_cdev msm_lmh_dcvs ddr_cdev sdpm_clk \
 		reboot-mode qcom-pon pm8941-pwrkey qcom-hv-haptics \
 		bam_dma msm_gpi sps_drv \
 		msm_geni_serial i2c-msm-geni spi-msm-geni spidev i2c-dev \
@@ -83,7 +83,7 @@ fi
 		qcom_glink qcom_glink_smem qcom_glink_spss qcom_smd glink_pkt glink_probe \
 		smp2p smp2p_sleepstate \
 		rproc_qcom_common qcom_pil_info qcom_q6v5 qcom_q6v5_pas qcom_sysmon qcom_spss \
-		qmi_helpers pdr_interface qcom_pdr_msg qcom_pd_mapper \
+		qmi_helpers pdr_interface qcom_pdr_msg qcom_pd_mapper qti_qmi_cdev qti_qmi_sensor \
 		snd-usb-audio-qmi \
 		qrtr qrtr-smd qrtr-mhi \
 		msm_sharedmem gsim ipam ipanetm rmnet_mem rmnet_ctl rmnet_core rmnet_offload rmnet_shs rmnet_perf \
