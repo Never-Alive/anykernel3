@@ -93,7 +93,7 @@ fi
 		qcom-cpufreq-hw qcom_lpm bwmon memlat \
 		governor_gpubw_mon governor_msm_adreno_tz \
 		panel_event_notifier msm_kgsl msm_drm \
-		xiaomi_touch focaltech_touch \
+		xiaomi_touch focaltech_touch mi_thermal_interface \
 		mem_buf mem_buf_dev frpc-adsprpc \
 		msm_ext_display fsa4480-i2c \
 		pinctrl_lpi_dlkm pinctrl_wcd_dlkm snd_event_dlkm apr_dlkm \
