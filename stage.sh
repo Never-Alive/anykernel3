@@ -75,7 +75,7 @@ fi
 		pinctrl-spmi-gpio pinctrl-spmi-mpp \
 		qcom-vadc-common qcom-spmi-adc5 qcom-spmi-adc-tm5 qcom-spmi-temp-alarm \
 		bcl_pmic5 bcl_soc qti_cpufreq_cdev qti_devfreq_cdev qti_userspace_cdev msm_lmh_dcvs ddr_cdev sdpm_clk \
-		reboot-mode qcom-pon pm8941-pwrkey qcom-hv-haptics \
+		reboot-mode qcom-pon pm8941-pwrkey qcom-hv-haptics msm_show_resume_irq \
 		bam_dma msm_gpi sps_drv \
 		msm_geni_serial i2c-msm-geni spi-msm-geni spidev i2c-dev \
 		phy-generic phy-msm-snps-hs phy-msm-ssusb-qmp dwc3-msm \
