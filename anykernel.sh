@@ -77,8 +77,8 @@ fi;
 # Ensure required 6.12 cmdline parameters are set without breaking recovery boot
 patch_cmdline "androidboot.force_normal_boot=" "";
 patch_cmdline "pcie_ports=" "pcie_ports=compat";
-patch_cmdline "clk_ignore_unused" "clk_ignore_unused";
-patch_cmdline "pd_ignore_unused" "pd_ignore_unused";
+patch_cmdline "clk_ignore_unused" "";
+patch_cmdline "pd_ignore_unused" "";
 patch_cmdline "fw_devlink=" "fw_devlink=permissive";
 
 write_boot;
