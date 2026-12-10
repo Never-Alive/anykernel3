@@ -2,7 +2,7 @@
 # Stage 6.12 Image, dtb, dtbo.img, and stripped vendor_boot modules into AnyKernel3.
 set -euo pipefail
 
-export PATH="$HOME/essentials/neutron-clang/bin:$HOME/.local/bin:$PATH"
+export PATH="$HOME/toolchains/neutron-clang/bin:$HOME/essentials/neutron-clang/bin:$HOME/.local/bin:$PATH"
 
 AK_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 K_OUT="${K_OUT:-$HOME/rebase/sm8350-6.12/out}"
@@ -22,9 +22,13 @@ MODS_IN="$K_OUT/modules_out"
 REL=$(cat "$K_OUT/include/config/kernel.release")
 echo "Staging ACK 6.12 release: $REL"
 
-# Build the /init wrapper (static arm64) into tools/
-aarch64-linux-gnu-gcc -static -O2 -Wall -Wextra -o "$AK_DIR/tools/logsaver" "$AK_DIR/logsaver.c"
-aarch64-linux-gnu-strip "$AK_DIR/tools/logsaver"
+# Only build the 5.4-ROM /init wrapper (logsaver) when explicitly requested
+if [ "${WITH_LOGSAVER:-0}" = "1" ]; then
+	aarch64-linux-gnu-gcc -static -O2 -Wall -Wextra -o "$AK_DIR/tools/logsaver" "$AK_DIR/logsaver.c"
+	aarch64-linux-gnu-strip "$AK_DIR/tools/logsaver"
+else
+	rm -f "$AK_DIR/tools/logsaver"
+fi
 
 cp -f "$IMAGE" "$AK_DIR/Image"
 cp -f "$DTB" "$AK_DIR/dtb"
@@ -95,7 +99,7 @@ fi
 		panel_event_notifier msm_kgsl msm_drm \
 		xiaomi_touch focaltech_touch mi_thermal_interface \
 		mem_buf mem_buf_dev frpc-adsprpc \
-		msm_ext_display fsa4480-i2c \
+		msm_ext_display fsa4480_i2c \
 		pinctrl_lpi_dlkm pinctrl_wcd_dlkm snd_event_dlkm apr_dlkm \
 		q6_notifier_dlkm q6_pdr_dlkm adsp_loader_dlkm q6_dlkm native_dlkm \
 		swr_dlkm swr_ctrl_dlkm bolero_cdc_dlkm va_macro_dlkm tx_macro_dlkm rx_macro_dlkm \
